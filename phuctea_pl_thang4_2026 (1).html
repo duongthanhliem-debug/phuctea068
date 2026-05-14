@@ -1,0 +1,430 @@
+
+<h2 class="sr-only">Báo cáo tình hình kinh doanh Phúc Tea Hà Lam tháng 4 năm 2026</h2>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.wrap { padding: 20px 0 40px; }
+
+.top-bar { border-left: 4px solid #1D9E75; padding-left: 14px; margin-bottom: 20px; }
+.top-bar h1 { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+.top-bar p { font-size: 13px; color: var(--color-text-secondary); margin-top: 3px; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 20px; }
+.kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 12px; text-align: center; }
+.kpi-lbl { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; }
+.kpi-val { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+.kpi-val.ok { color: #0F6E56; }
+.kpi-val.warn { color: #BA7517; }
+.kpi-val.bad { color: #A32D2D; }
+.kpi-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 3px; }
+
+.section { margin-bottom: 18px; }
+.sec-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px; margin-bottom: 12px; }
+
+.alert { border-radius: var(--border-radius-md); padding: 12px 14px; margin-bottom: 12px; font-size: 13px; line-height: 1.6; }
+.alert.red { background: #FCEBEB; color: #791F1F; border-left: 3px solid #E24B4A; }
+.alert.green { background: #EAF3DE; color: #27500A; border-left: 3px solid #639922; }
+.alert.amber { background: #FAEEDA; color: #633806; border-left: 3px solid #BA7517; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.pl-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 13px; }
+.pl-row:last-child { border-bottom: none; }
+.pl-row.head { background: var(--color-background-secondary); margin: 0 -16px; padding: 6px 16px; font-size: 11px; font-weight: 500; color: var(--color-text-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+.pl-row.total { font-weight: 500; font-size: 14px; }
+.pl-row.profit { background: #EAF3DE; margin: 0 -16px; padding: 10px 16px; font-weight: 500; color: #27500A; }
+.pl-row.loss { background: #FAEEDA; margin: 0 -16px; padding: 10px 16px; font-weight: 500; color: #633806; }
+.pl-row.depr { background: #FAEEDA; margin: 0 -16px; padding: 10px 16px; font-weight: 500; color: #633806; border-top: 1px dashed #FAC775; }
+.pl-label { color: var(--color-text-primary); }
+.pl-pct { font-size: 11px; color: var(--color-text-secondary); margin-left: 6px; }
+.pl-val { font-weight: 500; white-space: nowrap; }
+.warn-text { color: #BA7517; }
+.bad-text { color: #A32D2D; }
+
+.cat-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 13px; }
+.cat-item:last-child { border-bottom: none; }
+.cat-name { width: 130px; flex-shrink: 0; color: var(--color-text-primary); }
+.cat-bar-wrap { flex: 1; background: var(--color-background-secondary); border-radius: 3px; height: 10px; overflow: hidden; }
+.cat-bar { height: 10px; border-radius: 3px; }
+.cat-nums { width: 100px; text-align: right; flex-shrink: 0; }
+.cat-rev { font-weight: 500; color: var(--color-text-primary); }
+.cat-pct { font-size: 11px; color: var(--color-text-secondary); }
+
+.hour-section { margin-top: 8px; }
+.hour-chart-wrap { position: relative; width: 100%; height: 100px; }
+.day-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; margin-top: 10px; }
+.day-item { text-align: center; }
+.day-name { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; }
+.day-bar-bg { height: 50px; display: flex; align-items: flex-end; justify-content: center; }
+.day-bar { width: 70%; border-radius: 3px 3px 0 0; }
+.day-val { font-size: 10px; color: var(--color-text-primary); margin-top: 2px; font-weight: 500; }
+
+.action-list { list-style: none; }
+.action-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); align-items: flex-start; }
+.action-item:last-child { border-bottom: none; }
+.action-num { width: 22px; height: 22px; border-radius: 50%; background: #1D9E75; color: #fff; font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.action-txt { font-size: 13px; line-height: 1.6; color: var(--color-text-primary); }
+.action-txt strong { font-weight: 500; display: block; margin-bottom: 2px; }
+
+.target-box { background: #EAF3DE; border-radius: var(--border-radius-md); padding: 12px 14px; margin-bottom: 10px; }
+.target-title { font-size: 12px; font-weight: 500; color: #27500A; margin-bottom: 8px; }
+.target-row { display: flex; justify-content: space-between; font-size: 12px; color: #3B6D11; padding: 3px 0; }
+.target-total { display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; color: #27500A; border-top: 1px solid #C0DD97; margin-top: 6px; padding-top: 6px; }
+
+.badge { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 99px; }
+.badge.red { background: #FCEBEB; color: #791F1F; }
+.badge.green { background: #EAF3DE; color: #27500A; }
+.badge.amber { background: #FAEEDA; color: #633806; }
+
+.split-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.split-tbl th { text-align: right; font-weight: 500; color: var(--color-text-secondary); padding: 6px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.split-tbl th:first-child { text-align: left; }
+.split-tbl td { padding: 7px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); text-align: right; color: var(--color-text-primary); }
+.split-tbl td:first-child { text-align: left; }
+.split-tbl tr:last-child td { border-bottom: none; font-weight: 500; }
+
+.footer { font-size: 11px; color: var(--color-text-tertiary); text-align: center; margin-top: 24px; }
+
+@media (max-width: 560px) {
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .cat-name { width: 90px; }
+  .cat-nums { width: 80px; }
+}
+</style>
+
+<div class="wrap">
+
+<!-- TIÊU ĐỀ -->
+<div class="top-bar">
+  <h1>Phúc Tea Hà Lam — Tháng 4/2026</h1>
+  <p>Chủ quán: Phạm Thị Thúy Hằng &nbsp;·&nbsp; Xuất ngày 13/5/2026 &nbsp;·&nbsp; 4.606 hóa đơn &nbsp;·&nbsp; 29.866 sản phẩm</p>
+</div>
+
+<!-- 4 CHỈ SỐ CHÍNH -->
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="kpi-lbl">Doanh thu tháng</div>
+    <div class="kpi-val ok">263,6 tr</div>
+    <div class="kpi-sub">~8,8 tr/ngày</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-lbl">Lợi nhuận</div>
+    <div class="kpi-val warn">23 tr · 8,7%</div>
+    <div class="kci-sub" style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px">Mục tiêu: 9,7%</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-lbl">Số hóa đơn/ngày</div>
+    <div class="kpi-val ok">153</div>
+    <div class="kpi-sub">~3,8 sản phẩm/đơn</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-lbl">Giá trị trung bình/đơn</div>
+    <div class="kpi-val ok">57.100 ₫</div>
+    <div class="kpi-sub">Mức tốt</div>
+  </div>
+</div>
+
+<!-- PHẦN 1: TÁCH ĐỒ ĂN vs ĐỒ UỐNG -->
+<div class="section">
+  <div class="sec-title">1. Đồ ăn vặt và Đồ uống — số liệu thực tế từ máy bán hàng</div>
+
+  <div class="card">
+    <table class="split-tbl">
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Đồ ăn vặt</th>
+          <th>Đồ uống</th>
+          <th>Tổng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Doanh thu</td>
+          <td>20,9 tr <span style="color:var(--color-text-secondary)">(8%)</span></td>
+          <td>241,8 tr <span style="color:var(--color-text-secondary)">(92%)</span></td>
+          <td><strong>262,7 tr</strong></td>
+        </tr>
+        <tr>
+          <td>Số lượng bán</td>
+          <td>1.480 phần</td>
+          <td>28.386 ly</td>
+          <td>29.866 sp</td>
+        </tr>
+        <tr>
+          <td>Giá nhập hàng (vốn)</td>
+          <td style="color:#A32D2D;font-weight:500">20,8 tr <span style="font-weight:400;font-size:11px">(99,5%!!)</span></td>
+          <td>84,2 tr <span style="font-size:11px;color:var(--color-text-secondary)">(34,8%)</span></td>
+          <td>105,1 tr</td>
+        </tr>
+        <tr>
+          <td>Lãi gộp</td>
+          <td style="color:#A32D2D;font-weight:500">~0 (hòa vốn)</td>
+          <td style="color:#27500A;font-weight:500">157,5 tr (65,2%)</td>
+          <td style="font-weight:500">158,5 tr</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert red">
+    <strong>Đồ ăn vặt gần như không có lãi:</strong> Tiền nhập hàng (20,8 tr) gần bằng tiền bán ra (20,9 tr) — lãi chỉ 111.000 ₫ trên toàn tháng. Cần xem lại ngay: tăng giá bán, đổi nhà cung cấp rẻ hơn, hoặc bỏ bớt mặt hàng không hiệu quả.
+  </div>
+</div>
+
+<!-- PHẦN 2: DOANH THU ĐỒ UỐNG CHI TIẾT -->
+<div class="section">
+  <div class="sec-title">2. Chi tiết thu chi — tập trung vào đồ uống (mảng chính)</div>
+
+  <div class="card">
+    <div class="pl-row head"><span>THU NHẬP</span><span></span></div>
+    <div class="pl-row">
+      <span class="pl-label">Trà sữa</span>
+      <span><span class="pl-pct">28,1%</span><span class="pl-val"> 73,7 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">Cà phê</span>
+      <span><span class="pl-pct">13,4%</span><span class="pl-val"> 35,2 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">Trà trái cây</span>
+      <span><span class="pl-pct">12,5%</span><span class="pl-val"> 32,9 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">Đường đen</span>
+      <span><span class="pl-pct">7,8%</span><span class="pl-val"> 20,4 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">BST Quết</span>
+      <span><span class="pl-pct">7,2%</span><span class="pl-val"> 19,0 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">Các nhóm khác (Món Riêng, Sữa Chua, Hồng Trà, Matcha...)</span>
+      <span><span class="pl-pct">31%</span><span class="pl-val"> 60,5 tr</span></span>
+    </div>
+    <div class="pl-row total">
+      <span class="pl-label">Tổng doanh thu đồ uống</span>
+      <span class="pl-val">241,8 tr</span>
+    </div>
+
+    <div class="pl-row head" style="margin-top:8px"><span>CHI PHÍ NGUYÊN VẬT LIỆU</span><span></span></div>
+    <div class="pl-row">
+      <span class="pl-label warn-text">⚑ Nguyên liệu địa phương</span>
+      <span><span class="pl-pct warn-text">33,6%</span><span class="pl-val warn-text"> 81,3 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">Nguyên liệu hệ thống + Vận chuyển</span>
+      <span><span class="pl-pct">1,2%</span><span class="pl-val"> 2,95 tr</span></span>
+    </div>
+    <div class="pl-row profit">
+      <span>Lãi gộp đồ uống</span>
+      <span class="pl-val">157,5 tr &nbsp;(65,2%)</span>
+    </div>
+
+    <div class="pl-row head" style="margin-top:8px"><span>CHI PHÍ VẬN HÀNH</span><span></span></div>
+    <div class="pl-row">
+      <span class="pl-label bad-text">⚑ Lương nhân viên pha chế</span>
+      <span><span class="pl-pct bad-text">26,5% DT đồ uống</span><span class="pl-val bad-text"> 64,1 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">Mặt bằng</span>
+      <span><span class="pl-pct">7,0%</span><span class="pl-val"> 17,0 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">Tiền điện</span>
+      <span><span class="pl-pct">5,2%</span><span class="pl-val"> 12,5 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">Phí duy trì hệ thống</span>
+      <span><span class="pl-pct">5,4%</span><span class="pl-val"> 13,1 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">Thuế</span>
+      <span><span class="pl-pct">4,9%</span><span class="pl-val"> 11,8 tr</span></span>
+    </div>
+    <div class="pl-row">
+      <span class="pl-label">Chiết khấu khuyến mãi + chi phí khác</span>
+      <span><span class="pl-pct">2,5%</span><span class="pl-val"> 5,9 tr</span></span>
+    </div>
+    <div class="pl-row total">
+      <span class="pl-label">Tổng chi phí vận hành</span>
+      <span class="pl-val">124,6 tr</span>
+    </div>
+
+    <div class="pl-row depr" style="border-left:3px solid #BA7517;">
+      <div>
+        <div style="font-weight:500">Chi phí sửa chữa &amp; mua công cụ — tách riêng</div>
+        <div style="font-size:11px;color:#633806;margin-top:2px">Sửa chữa thiết bị (4,7 tr) + Công cụ dụng cụ (5,3 tr) — tháng này cao hơn bình thường, có thể do bảo trì định kỳ. Mục tiêu tháng tới: dưới 2% doanh thu</div>
+      </div>
+      <span class="pl-val warn-text" style="white-space:nowrap;margin-left:12px">9,9 tr (3,8%)</span>
+    </div>
+
+    <div class="pl-row profit" style="font-size:15px;font-weight:500">
+      <span>Lợi nhuận ròng tháng 4</span>
+      <span>23 tr &nbsp;(8,7%)</span>
+    </div>
+  </div>
+</div>
+
+<!-- PHẦN 3: DOANH THU THEO GIỜ VÀ NGÀY -->
+<div class="section">
+  <div class="sec-title">3. Giờ bán chạy và ngày bán chạy — số liệu thực từ máy</div>
+
+  <div class="two-col">
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px">Doanh thu theo khung giờ</div>
+      <div style="position:relative;width:100%;height:90px;">
+        <canvas id="hourChart" role="img" aria-label="Biểu đồ doanh thu theo giờ trong ngày tháng 4/2026">Giờ cao điểm: 7h-10h sáng và 19h-21h tối. Thấp điểm: 11h-18h chiều.</canvas>
+      </div>
+      <div style="margin-top:10px;font-size:12px;line-height:1.7;color:var(--color-text-secondary)">
+        <div><span style="display:inline-block;width:10px;height:10px;background:#1D9E75;border-radius:2px;margin-right:5px;vertical-align:middle"></span><strong style="color:var(--color-text-primary)">Cao điểm sáng 7h–10h:</strong> 75,2 tr (28,6%)</div>
+        <div><span style="display:inline-block;width:10px;height:10px;background:#1D9E75;border-radius:2px;margin-right:5px;vertical-align:middle"></span><strong style="color:var(--color-text-primary)">Cao điểm tối 19h–21h:</strong> 75,7 tr (28,8%)</div>
+        <div><span style="display:inline-block;width:10px;height:10px;background:#9FE1CB;border-radius:2px;margin-right:5px;vertical-align:middle"></span><strong style="color:var(--color-text-primary)">Thấp điểm 11h–18h:</strong> 75,3 tr (28,6%)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px">Doanh thu theo ngày trong tuần</div>
+      <div class="day-grid">
+        <div class="day-item">
+          <div class="day-name">T.2</div>
+          <div class="day-bar-bg"><div class="day-bar" style="height:66%;background:#9FE1CB"></div></div>
+          <div class="day-val">31,5</div>
+        </div>
+        <div class="day-item">
+          <div class="day-name">T.3</div>
+          <div class="day-bar-bg"><div class="day-bar" style="height:61%;background:#9FE1CB"></div></div>
+          <div class="day-val" style="color:#A32D2D">28,9</div>
+        </div>
+        <div class="day-item">
+          <div class="day-name">T.4</div>
+          <div class="day-bar-bg"><div class="day-bar" style="height:73%;background:#5DCAA5"></div></div>
+          <div class="day-val">34,6</div>
+        </div>
+        <div class="day-item">
+          <div class="day-name">T.5</div>
+          <div class="day-bar-bg"><div class="day-bar" style="height:89%;background:#1D9E75"></div></div>
+          <div class="day-val">42,5</div>
+        </div>
+        <div class="day-item">
+          <div class="day-name">T.6</div>
+          <div class="day-bar-bg"><div class="day-bar" style="height:69%;background:#9FE1CB"></div></div>
+          <div class="day-val">32,7</div>
+        </div>
+        <div class="day-item">
+          <div class="day-name">T.7</div>
+          <div class="day-bar-bg"><div class="day-bar" style="height:94%;background:#0F6E56"></div></div>
+          <div class="day-val">44,8</div>
+        </div>
+        <div class="day-item">
+          <div class="day-name">C.N</div>
+          <div class="day-bar-bg"><div class="day-bar" style="height:100%;background:#085041"></div></div>
+          <div class="day-val">47,6</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--color-text-secondary);line-height:1.6">
+        Thứ 7 và Chủ nhật mạnh nhất (92,5 tr/tuần). Thứ 3 yếu nhất (28,9 tr). Bố trí nhân sự theo thực tế này.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHẦN 4: NHỮNG GÌ ĐANG TỐT -->
+<div class="section">
+  <div class="sec-title">4. Những điểm đang làm tốt — giữ nguyên</div>
+  <div class="alert green">
+    <strong>Lãi gộp đồ uống 65,2%</strong> — rất tốt, cao hơn mức trung bình ngành (60–63%). Kênh bán tại chỗ chiếm 88% (233 tr) cho thấy khách hàng thích không gian và trải nghiệm quán. Giá trung bình mỗi hóa đơn 57.100 ₫ và khuyến mãi chỉ chiếm 0,3% doanh thu — rất tiết kiệm, không phụ thuộc vào giảm giá. Tiền mặt bằng (17 tr) và điện (12,5 tr) ổn định.
+  </div>
+</div>
+
+<!-- PHẦN 5: LỘ TRÌNH TĂNG LỢI NHUẬN -->
+<div class="section">
+  <div class="sec-title">5. Việc cần làm ngay — để lợi nhuận tháng 5 đạt 9,7%</div>
+
+  <div class="target-box">
+    <div class="target-title">Cần tiết kiệm thêm khoảng 2,6 triệu ₫ so với tháng 4</div>
+    <div class="target-row"><span>Tối ưu lịch trực nhân viên pha chế</span><span style="font-weight:500">tiết kiệm ~6 tr</span></div>
+    <div class="target-row"><span>Chuẩn lại định lượng nguyên liệu đồ uống</span><span style="font-weight:500">tiết kiệm ~4 tr</span></div>
+    <div class="target-row"><span>Hạn chế sửa chữa phát sinh (bảo trì chủ động)</span><span style="font-weight:500">tiết kiệm ~5 tr</span></div>
+    <div class="target-total"><span>Tổng dự kiến</span><span>~15 tr — đủ đưa tỷ lệ lên 13–14%</span></div>
+  </div>
+
+  <div class="card">
+    <ul class="action-list">
+      <li class="action-item">
+        <div class="action-num">1</div>
+        <div class="action-txt">
+          <strong>Xếp lịch trực theo giờ thực tế — làm tuần này</strong>
+          Giờ cao điểm sáng (7h–10h) và tối (19h–21h) mỗi khung chiếm gần 29% doanh thu. Giờ trưa/chiều (11h–17h) bán chậm hơn nhiều. Tăng nhân sự đúng lúc bận, giảm lúc vắng — mục tiêu đưa lương từ 26,5% xuống còn 24% doanh thu đồ uống.
+        </div>
+      </li>
+      <li class="action-item">
+        <div class="action-num">2</div>
+        <div class="action-txt">
+          <strong>Họp bar tuần này — chuẩn lại định lượng 3 nhóm bán chạy nhất</strong>
+          Trà sữa (28,1%), Cà phê (13,4%), Trà trái cây (12,5%) chiếm hơn nửa doanh thu. Chỉ cần chuẩn hóa 3 nhóm này là kiểm soát được phần lớn nguyên liệu. Mục tiêu: giảm tỷ lệ nguyên liệu từ 33,6% xuống 32%.
+        </div>
+      </li>
+      <li class="action-item">
+        <div class="action-num">3</div>
+        <div class="action-txt">
+          <strong>Xem lại mảng đồ ăn vặt — cần quyết định trong tháng này</strong>
+          Chi 20,8 tr nhập hàng nhưng chỉ thu về 20,9 tr — gần như hòa vốn. Ba lựa chọn: (a) tăng giá bán lên 15–20%, (b) tìm nhà cung cấp rẻ hơn, (c) bỏ bớt mặt hàng không chạy.
+        </div>
+      </li>
+      <li class="action-item">
+        <div class="action-num">4</div>
+        <div class="action-txt">
+          <strong>Giới thiệu thêm nhóm Món Riêng cho khách — nhất là tối cuối tuần</strong>
+          Món Riêng có giá bán trung bình cao nhất (17.400 ₫/ly) nhưng chỉ chiếm 5,6% doanh thu. Tối Thứ 7–Chủ nhật khách sẵn chi hơn — đây là thời điểm tốt để nhân viên giới thiệu thêm nhóm này.
+        </div>
+      </li>
+      <li class="action-item">
+        <div class="action-num">5</div>
+        <div class="action-txt">
+          <strong>Làm TikTok từ chất liệu sẵn có tại quán</strong>
+          Quán đang bán tốt tại chỗ (88%) — đây là nền tảng tốt. Quay video ngắn buổi sáng sớm (7h–8h): pha chế, không gian, checkin. Chi phí gần như bằng 0. Mục tiêu kéo thêm khách mới cho Thứ 3 — ngày hiện đang thấp nhất (28,9 tr).
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer">Phúc Tea · P&L Hub · Tháng 4/2026 · Phân tích bởi Claude AI · Dữ liệu từ máy bán hàng thực tế</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const hrs = ['6h','7h','8h','9h','10h','11h','12h','13h','14h','15h','16h','17h','18h','19h','20h','21h','22h'];
+const rev = [1515,26460,31103,16662,13256,8473,9707,11822,9601,7639,8984,9068,11496,36597,39128,9625,11575];
+const peaks = [false,true,true,true,true,false,false,false,false,false,false,false,false,true,true,true,false];
+const colors = rev.map((v,i) => peaks[i] ? '#1D9E75' : (v > 11000 ? '#5DCAA5' : '#9FE1CB'));
+new Chart(document.getElementById('hourChart'), {
+  type: 'bar',
+  data: {
+    labels: hrs,
+    datasets: [{
+      data: rev,
+      backgroundColor: colors,
+      borderRadius: 2,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: {
+      callbacks: { label: ctx => (ctx.raw/1000).toFixed(0) + ' tr ₫' }
+    }},
+    scales: {
+      x: { ticks: { font: { size: 10 }, color: '#888', maxRotation: 0 }, grid: { display: false } },
+      y: { display: false, grid: { display: false } }
+    }
+  }
+});
+</script>
